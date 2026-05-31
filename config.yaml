@@ -1,0 +1,40 @@
+server:
+  port: 8000
+  host: 0.0.0.0
+
+storage:
+  db_path: data/emr_archival.db
+
+tsa:
+  url: http://localhost:8080/tsa
+  timeout: 10
+  user: ""
+  password: ""
+
+rules:
+  file_path: config/rules_schema.json
+
+reporting:
+  format:
+    json: true
+    html: true
+  output_dir: output/reports
+  template_dir: src/report_generator/templates
+
+image_quality:
+  blur_threshold: 100.0
+  page_missing_threshold: 0.05
+  rules_file: src/image_quality_engine/rules/page_order_rules.json
+
+hash_chain:
+  algorithm: HMAC-SHA256
+  verify_interval: 3600
+
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: logs/emr_archival.log
+
+audit:
+  jsonl_path: logs/audit.jsonl
+  sqlite_path: data/emr_archival.db
